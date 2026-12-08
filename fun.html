@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joseph's After Hours | Arcade, Lab, Music &amp; Golf</title>
+  <link rel="stylesheet" href="./stylesheet/joseph.css" />
+  <link rel="stylesheet" href="./stylesheet/fun.cs" />
+</head>
+<body data-theme="standard">
+
+  <header class="top-nav">
+    <a href="index.html" class="logo">Joseph</a>
+    <nav>
+      <a href="joseph.html">Who is Joseph?</a>
+      <a href="fun.html" class="current">Joseph's After Hours</a>
+      <a href="work.html">Where Joseph Works</a>
+    </nav>
+  </header>
+
+  <main class="sheet-wrapper">
+    <!-- Header Banner -->
+    <section class="sheet-header">
+      
+        <h1>Joseph's After Hours</h1>
+        <p class="subtitle">
+          Retro web games, physics &amp; math applets, Arduino robotics, practice-room music, and golf logs.
+        </p>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <span class="meta-label">Current Focus</span>
+          <span class="meta-value">Full-Stack &amp; Canvas Games</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Next Tee-Off</span>
+          <span class="meta-value">Spring 2027 Golf Log</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Applet Preview (Working HTML5 Canvas!) -->
+    <section class="sheet-section featured-applet">
+      <div class="applet-info">
+        <span class="stat-score">LIVE DEMO • PHYSICS &amp; SOUND</span>
+        <h2>Harmonic Wave &amp; Resonance Visualizer</h2>
+        <p>
+          Where math, physics, and music overlap: adjust the frequency and harmonic overtones below 
+          to see how standing waves behave on a guitar string or inside a trumpet's brass tubing.
+        </p>
+
+        <div class="controls-row">
+          <label>
+            Frequency: <span id="freq-val">2</span> Hz
+            <input type="range" id="freq-slider" min="1" max="8" step="0.5" value="2" />
+          </label>
+          <label>
+            Harmonic Overtone: <span id="harm-val">1</span>x
+            <input type="range" id="harm-slider" min="1" max="5" step="1" value="1" />
+          </label>
+        </div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="wave-canvas" width="460" height="200"></canvas>
+      </div>
+    </section>
+
+    <!-- Filterable Project & Hobby Grid -->
+    <section class="sheet-section">
+      <div class="filter-header">
+        <h2>Explore the Projects &amp; Hobbies</h2>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="arcade">The Arcade</button>
+          <button class="filter-btn" data-filter="science">Physics &amp; Math</button>
+          <button class="filter-btn" data-filter="robotics">Arduino &amp; Bots</button>
+          <button class="filter-btn" data-filter="hobbies">Music &amp; Golf</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="project-grid">
+        <!-- Arcade Card 1 -->
+        <article class="stat-card project-card" data-category="arcade">
+          <div class="card-top">
+            <span class="stat-score">ARCADE</span>
+            <span class="status-pill building">In Development</span>
+          </div>
+          <h3>Canvas Asteroids + Global Leaderboard</h3>
+          <p>
+            Classic vector-style space shooter built on HTML5 Canvas, backed by a REST API and 
+            relational database storing top player initials and scores.
+          </p>
+          <a href="apps/arcade/asteroids.html" class="card-link">Launch Prototype &rarr;</a>
+        </article>
+
+        <!-- Arcade Card 2 -->
+        <article class="stat-card project-card" data-category="arcade">
+          <div class="card-top">
+            <span class="stat-score">ARCADE</span>
+            <span class="status-pill planned">Up Next</span>
+          </div>
+          <h3>Breakout: Physics Edition</h3>
+          <p>
+            Brick-breaker featuring variable bounce angles, ball spin physics, and power-ups 
+            coded from scratch without a game engine.
+          </p>
+          <span class="card-muted">Coming Soon</span>
+        </article>
+
+        <!-- Physics & Math Card -->
+        <article class="stat-card project-card" data-category="science">
+          <div class="card-top">
+            <span class="stat-score">MATH &amp; PHYSICS</span>
+            <span class="status-pill live">Interactive</span>
+          </div>
+          <h3>Projectile Motion &amp; Golf Launch Lab</h3>
+          <p>
+            Interactive simulation calculating carry distance, launch angle, air drag, and 
+            backspin—bridging physics equations with golf swing data.
+          </p>
+          <a href="apps/physics/projectile.html" class="card-link">Open Applet &rarr;</a>
+        </article>
+
+        <!-- Robotics Card -->
+        <article class="stat-card project-card" data-category="robotics">
+          <div class="card-top">
+            <span class="stat-score">ROBOTICS</span>
+            <span class="status-pill building">Workbench</span>
+          </div>
+          <h3>Arduino Autonomous Rover &amp; Telemetry</h3>
+          <p>
+            Ultrasonic obstacle avoidance, motor PWM control in C++, and wiring schematics—with 
+            plans to stream live sensor readings to this page.
+          </p>
+          <a href="#robotics-log" class="card-link">Read Build Notes &rarr;</a>
+        </article>
+
+        <!-- Music Card -->
+        <article class="stat-card project-card" data-category="hobbies">
+          <div class="card-top">
+            <span class="stat-score">MUSIC</span>
+            <span class="status-pill live">Practice Room</span>
+          </div>
+          <h3>Trumpet, Piano &amp; Guitar Corner</h3>
+          <p>
+            Practice-room recordings, chord-voicing experiments, and custom Web Audio API tools 
+            for ear training and brass intonation.
+          </p>
+          <a href="#music-corner" class="card-link">Listen &amp; Explore &rarr;</a>
+        </article>
+
+        <!-- Golf Card -->
+        <article class="stat-card project-card" data-category="hobbies">
+          <div class="card-top">
+            <span class="stat-score">GOLF</span>
+            <span class="status-pill planned">19th Hole</span>
+          </div>
+          <h3>DFW Course Reviews &amp; Score Tracker</h3>
+          <p>
+            A full-stack database logging round scores, fairways hit, greens in regulation, and 
+            honest reviews of North Texas golf courses.
+          </p>
+          <span class="card-muted">Teeing off Spring 2027</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="./javascript/fun.js"></script>
+</body>
+</html>

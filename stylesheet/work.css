@@ -1,0 +1,79 @@
+.work-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 20px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+/* Deeper inset background + stronger border so inputs clearly stand out */
+.work-form input,
+.work-form select,
+.work-form textarea {
+  background-color: #11131a;
+  border: 1.5px solid #454d66;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color-scheme: dark; /* Tells the OS to render native dropdowns & scrollbars in dark mode */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.work-form input::placeholder,
+.work-form textarea::placeholder {
+  color: #7c849e;
+  opacity: 1;
+}
+
+.work-form input:hover,
+.work-form select:hover,
+.work-form textarea:hover {
+  border-color: #6c8cff;
+}
+
+.work-form input:focus,
+.work-form select:focus,
+.work-form textarea:focus {
+  outline: none;
+  background-color: #0d0f15;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.25);
+}
+
+/* Explicitly style dropdown options for browsers that ignore color-scheme */
+.work-form select option {
+  background-color: #191c26;
+  color: #ffffff;
+  padding: 10px;
+}
+
+.work-form button {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.form-status {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #4ade80;
+}

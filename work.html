@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where Joseph Works | Consulting &amp; Tech Advisory</title>
+  <link rel="stylesheet" href="./stylesheet/joseph.css" />
+  <link rel="stylesheet" href="./stylesheet/work.css" />
+</head>
+<body data-theme="standard">
+
+  <header class="top-nav">
+    <a href="index.html" class="logo">Joseph</a>
+    <nav>
+      <a href="joseph.html">Who is Joseph?</a>
+      <a href="fun.html">Joseph's After Hours</a>
+      <a href="work.html" class="current">Where Joseph Works</a>
+    </nav>
+  </header>
+
+  <main class="sheet-wrapper">
+    <!-- Header Banner -->
+    <section class="sheet-header">
+      
+        <h1>Where Joseph Works</h1>
+        <p class="subtitle">
+          Selective consulting, custom software tools, and technical mentorship—from Fort Worth, TX or remotely.
+        </p>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <span class="meta-label">Location</span>
+          <span class="meta-value">Fort Worth / DFW &amp; Remote</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Availability</span>
+          <span class="meta-value">Select Part-Time / Project Work</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy / Low-Pressure Pitch -->
+    <section class="sheet-section">
+      <h2>How I Partner With Businesses</h2>
+      <p>
+        After retiring early from teaching college computer science, I moved to North Texas to focus on 
+        building software, robotics, and interactive projects for the love of the craft. Because I don't 
+        rely on full-time employment, I only take on engagements where I can genuinely solve a frustrating 
+        problem or help a team level up.
+      </p>
+
+      <!-- 3 Service Cards (Reuses .stats-grid & .stat-card from theme.css!) -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-score">BUILD</span>
+          <h3>Small Business Tools &amp; Automation</h3>
+          <p>
+            Replacing messy spreadsheets and manual data entry with clean, custom web dashboards, 
+            booking tools, or lightweight internal apps.
+          </p>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-score">AUDIT</span>
+          <h3>Code &amp; Architecture Reviews</h3>
+          <p>
+            An objective second pair of eyes on your codebase, database schema, or hardware/IoT prototype—written 
+            in plain English without jargon.
+          </p>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-score">MENTOR</span>
+          <h3>Developer Coaching &amp; Training</h3>
+          <p>
+            Bringing decades of CS classroom clarity to help junior developers or small engineering teams 
+            master fundamentals, debugging, and clean design.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Inquiry Form (Ready for your Full-Stack Backend!) -->
+    <section class="sheet-section two-col">
+      <div>
+        <h2>Start a Conversation</h2>
+        <p>
+          Have a technical bottleneck, a small business project idea, or just want to grab coffee in 
+          the Fort Worth area to talk tech? Send a note below.
+        </p>
+
+        <form id="contact-form" class="work-form">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="jane@company.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="topic">What can I help with?</label>
+            <select id="topic" name="topic">
+              <option value="custom-tool">Custom Tool / Small Business App</option>
+              <option value="code-audit">Code or Architecture Review</option>
+              <option value="mentoring">Team Training / Developer Mentoring</option>
+              <option value="coffee">Local Coffee / General Hello</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me a little about what you're building or trying to fix..." required></textarea>
+          </div>
+
+          <button type="submit" class="toggle-btn">Send Message &rarr;</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Sidebar: Ideal Fit & Live Demos Link -->
+      <div class="sidebar-box">
+        <h2>Why Work With a Retired CS Prof?</h2>
+        <ul class="feat-list">
+          <li><strong>Zero agency overhead:</strong> You talk directly to the person writing and reviewing the code.</li>
+          <li><strong>Clear communication:</strong> Years of teaching taught me how to explain complex trade-offs without hiding behind buzzwords.</li>
+          <li><strong>See my code in action:</strong> Want proof of how I build? Check out my interactive games, applets, and database demos in <a href="fun.html" class="inline-link">Joseph's After Hours</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="./javascript/work.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+@import url('https://googleapis.com');
+
+/* --- Default: Clean Modern Resume Theme --- */
+:root {
+  --bg-page: #11131a;
+  --bg-sheet: #191c26;
+  --bg-card: #222634;
+  --text-main: #e6e8f2;
+  --text-muted: #a3a8c2;
+  --accent: #6c8cff;
+  --border-color: #2f3547;
+  --border-style: solid;
+  --radius: 14px;
+  --font-heading: 'Muli', sans-serif;
+  --font-body: 'Muli', sans-serif;
+  --sheet-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* --- D&D Parchment Character Sheet Theme --- */
+[data-theme="dnd"] {
+  --bg-page: #2b2118;
+  --bg-sheet: #f4e8d1;
+  --bg-card: #ebd9b7;
+  --text-main: #2b1d12;
+  --text-muted: #5c432c;
+  --accent: #8b1e1e; /* Classic Dragon Red */
+  --border-color: #8c6d46;
+  --border-style: double;
+  --radius: 4px;
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --sheet-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), inset 0 0 50px rgba(139, 101, 56, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* --- Top Nav (Matches your Home Page) --- */
+.top-nav {
+  width: 90vw;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  font-family: 'Muli', sans-serif;
+}
+
+.top-nav .logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.top-nav nav {
+  display: flex;
+  gap: 26px;
+}
+
+.top-nav nav a {
+  color: #c2c4d8;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.top-nav nav a:hover,
+.top-nav nav a.current {
+  color: #ffffff;
+}
+
+/* --- Main Resume / Character Sheet Container --- */
+.sheet-wrapper {
+  width: 90vw;
+  max-width: 1100px;
+  margin: 10px auto 50px;
+  background-color: var(--bg-sheet);
+  border: 3px var(--border-style) var(--border-color);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  box-shadow: var(--sheet-shadow);
+  transition: all 0.35s ease;
+}
+
+/* --- Mode Toggle Bar --- */
+.mode-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mode-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.toggle-btn {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: 'Muli', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.toggle-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* --- Character / Resume Header --- */
+.sheet-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 2px var(--border-style) var(--border-color);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  margin-top: 0;
+}
+
+.identity h1 {
+  font-size: 38px;
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.meta-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  min-width: 175px;
+}
+
+.meta-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.meta-value {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* --- Stats / Competencies Grid --- */
+.sheet-section {
+  margin-top: 30px;
+}
+
+.sheet-section h2 {
+  font-size: 24px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 2px var(--border-style) var(--border-color);
+  border-radius: var(--radius);
+  padding: 18px;
+  position: relative;
+}
+
+.stat-score {
+  display: inline-block;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+/* Turn the score badge into a D&D ability shield in D&D mode */
+[data-theme="dnd"] .stat-score {
+  border-radius: 50% 50% 50% 50% / 15% 15% 65% 65%;
+  padding: 6px 14px;
+  font-size: 16px;
+}
+
+.stat-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* --- Two-Column Bio & Equipment --- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+  padding-top: 24px;
+  border-top: 2px var(--border-style) var(--border-color);
+}
+
+.sidebar-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.feat-list {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.feat-list li {
+  margin-bottom: 12px;
+}
+
+.inline-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 840px) {
+  .top-nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sheet-wrapper {
+    padding: 22px 18px;
+  }
+  .mode-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* --- Interactive Stat Shield in D&D Mode --- */
+[data-theme="dnd"] .stat-score {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+[data-theme="dnd"] .stat-score:hover {
+  transform: scale(1.12) rotate(-3deg);
+  box-shadow: 0 4px 12px rgba(139, 30, 30, 0.45);
+}
+
+[data-theme="dnd"] .stat-score::after {
+  content: " 🎲";
+  font-size: 12px;
+}
+
+/* --- Parchment Dice Roll Toast --- */
+.dice-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #2b1d12;
+  color: #f4e8d1;
+  border: 2px double #c89d54;
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 15px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 1000;
+  max-width: 320px;
+}
+
+.dice-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dice-toast .roll-total {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f3c669;
+  margin-top: 4px;
+}
+
+.dice-toast.crit-success {
+  border-color: #4ade80;
+}
+
+.dice-toast.crit-fail {
+  border-color: #f87171;
+}
